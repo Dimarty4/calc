@@ -1,0 +1,31 @@
+{
+  "id": "./",
+  "name": "Оценка коллекций",
+  "short_name": "Коллекции",
+  "description": "Учёт предметов, расчёт стоимости коллекций и история оценок.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f2eee5",
+  "theme_color": "#1f4a45",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ]
+}

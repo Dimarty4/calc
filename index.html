@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Оценка коллекций</title>
+<meta name="theme-color" content="#1f4a45">
+<meta name="description" content="Учёт предметов, расчёт стоимости коллекций и история оценок.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/styles.css"></head>
+<body><div class="wrap">
+<header><div><h1>Оценка коллекций</h1><p class="mut">Учёт предметов, расчёт стоимости и история оценок</p></div>
+</header>
+<div class="grid">
+<aside>
+<div class="card"><h2>Коллекции</h2><div id="list"></div><button class="btn ghost" id="newc">+ Новая коллекция</button>
+<div class="gt"><span>Всего по оценённым коллекциям</span><b id="grand"></b></div></div>
+<div class="card"><h2>Курсы валют</h2><p class="mut" id="rd"></p><button class="btn" id="upd" style="width:100%;margin-top:10px">Обновить курсы</button><p class="mut" id="rs"></p><details style="margin-top:10px"><summary class="mut">Изменить вручную</summary><div id="rates"></div></details></div>
+<div class="card"><h2>Резервная копия</h2><p class="mut">Все коллекции одним файлом — чтобы не потерять данные и перенести их на другое устройство. Загрузка заменяет текущие данные.</p><div class="bk"><button class="btn sm" id="bk" hidden>Скачать</button><label class="btn sm" style="display:block;text-align:center;cursor:pointer">Загрузить<input id="imp" type="file" accept=".json" hidden></label></div></div>
+</aside>
+<main>
+<div class="card head"><input class="title" id="cname" aria-label="Название коллекции"><button class="lnk" id="delc">Удалить коллекцию</button></div>
+<div class="card add">
+<label>Предмет<input id="n" placeholder="Например, монета 1 рубль 1924"></label>
+<label>Цена за 1 шт.<span class="pr"><input id="p" type="number" min="0" step="any" inputmode="decimal" placeholder="0"><select id="ic" aria-label="Валюта предмета"></select></span></label>
+<label>Количество<div class="step"><button type="button" id="qm" aria-label="Меньше">−</button><input id="q" type="number" min="1" value="1"><button type="button" id="qp" aria-label="Больше">+</button></div></label>
+<button class="btn" id="add">Добавить</button>
+</div>
+<div class="card"><div class="tools"><input id="s" type="search" placeholder="Поиск по названию"><button class="btn sm" id="reg" hidden>Скачать коллекцию</button><button class="btn sm" id="csv" hidden>Excel (CSV)</button></div>
+<div class="tw"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+<p class="mut">Нажмите на заголовок столбца, чтобы отсортировать. Кнопка «−» уменьшает количество; при 1 шт. предмет удаляется.</p></div>
+<div class="card res"><div class="cs"><label>Итог посчитать в валюте<select id="cur"></select></label><button class="btn big" id="calc">Вычислить стоимость</button></div><div id="res"></div></div>
+<div class="card"><h2>История расчётов</h2><div id="hist"></div></div>
+<p class="mut">Данные хранятся в этом браузере.</p>
+</main></div></div>
+<div id="toast" role="status"></div>
+<script src="js/app.js" defer></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(error => {
+      console.warn("Не удалось зарегистрировать Service Worker:", error);
+    });
+  });
+}
+</script>
+</body></html>
